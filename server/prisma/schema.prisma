@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContactoWeb {
+  id           String   @id @default(uuid())
+  nombre       String
+  email        String   // Aquí se guardará el "Email de la Empresa"
+  telefono     String?  // Opcional, por si el cliente prefiere no dejarlo
+  tipoProyecto String   // Ej: "Landing Page", "E-commerce", "Sistema a medida"
+  mensaje      String
+  estado       String   @default("nuevo") // Ideal para gestionar si ya lo contactaron
+  createdAt    DateTime @default(now())
+}
